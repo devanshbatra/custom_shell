@@ -21,7 +21,8 @@ public class Main {
                 int commandSize = tokens.length;
                 for(int i=0; i<commandSize; i++){
                     if(i==0) continue;
-                    System.out.print(tokens[i]+" ");
+                    System.out.print(tokens[i]);
+                    if(i<commandSize-1) System.out.print(" ");
                 }
                 break;
             }
