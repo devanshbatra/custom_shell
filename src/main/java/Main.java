@@ -24,6 +24,7 @@ public class Main {
                     System.out.print(tokens[i]);
                     if(i<commandSize-1) System.out.print(" ");
                 }
+                System.out.println("");
             }
             else{
                 System.out.println(command+": command not found");
