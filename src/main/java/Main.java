@@ -2,6 +2,7 @@ import java.util.Scanner;
 
 class Commands{
     public static String exit = "exit";
+    public static String echo = "echo";
 }
 
 public class Main {
@@ -11,7 +12,17 @@ public class Main {
             System.out.print("$ ");
             Scanner sc = new Scanner(System.in);
             String command = sc.nextLine();
-            if(command.equals(Commands.exit)){
+            String[] tokens = command.split(" ");
+            String keyword = tokens[0];
+            if(keyword.equals(Commands.exit)){
+                break;
+            }
+            if(keyword.equals(Commands.echo)){
+                int commandSize = tokens.length;
+                for(int i=0; i<commandSize; i++){
+                    if(i==0) continue;
+                    System.out.print(tokens[i]+" ");
+                }
                 break;
             }
             System.out.println(command+": command not found");
