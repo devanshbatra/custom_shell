@@ -2,24 +2,25 @@ import java.io.File;
 
 public class PathResolver {
     
-    public static boolean resolvePath(String filename){
+    public static String resolvePath(String filename){
 
         String path = System.getenv("PATH");
         // System.out.println(path);
         String[] directories = path.split(File.pathSeparator);
-        boolean foundExecutable = false;
         for(String directory: directories){
             File file = new File(directory, filename);
-            if(file.exists() && file.canExecute()){
-                System.out.println(filename+" is "+directory+"/"+filename);
-                foundExecutable = true;
-                break;
+            if(file.exists()){
+                return new String(directory+"/"+filename);
             }
         }
-
-        return foundExecutable;
-
+        return null;
     }
 
+    public static String isExecutable(String filename){
+        String resolvedPath = resolvePath(filename);
+        File file = new File(resolvedPath);
+        if(file.canExecute()) return resolvedPath;
+        else return null;
+    }
 
 }
