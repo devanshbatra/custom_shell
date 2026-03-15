@@ -52,6 +52,9 @@ public class CommandExecutor {
                     System.out.println(":not found");
                 }
                 break;
+            case "pwd":
+                System.out.println(System.getProperty("user.dir"));
+                break;
             default:
                 System.out.println(command + ": command not found");
                 break;
