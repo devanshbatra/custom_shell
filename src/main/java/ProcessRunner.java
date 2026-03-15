@@ -1,15 +1,16 @@
+import java.io.File;
 import java.io.IOException;
 
 public class ProcessRunner {
     
-    public static void run(String[] commandParts){
+    public static void run(String[] commandParts, File file){
 
         try{
             ProcessBuilder pb = new ProcessBuilder(commandParts);
     
             //to show in output folder
             pb.inheritIO();
-    
+            pb.directory(file);
             //run the process
             Process process = pb.start();
     

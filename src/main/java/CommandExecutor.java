@@ -1,3 +1,5 @@
+import java.io.File;
+
 public class CommandExecutor {
 
     public void executeCommand(String command) {
@@ -7,6 +9,11 @@ public class CommandExecutor {
         if (BuiltInCommands.isBuiltin(keyword)) {
             handleBuiltInCommands(tokens);
         } else {
+            File file = PathResolver.resolvePath(command);
+                if(file!=null){
+                    ProcessRunner.run(tokens, file);
+                }
+
             System.out.println(command + ": command not found");
         }
     }
@@ -35,8 +42,8 @@ public class CommandExecutor {
                         System.out.println(tokens[1] + " is a shell builtin");
                     } else {
                         //check if command is an executable file
-                        String executableResolvedPath = PathResolver.isExecutable(tokens[1]);
-                        if(executableResolvedPath!=null) System.out.println(tokens[1]+ " is " +executableResolvedPath);
+                        File file = PathResolver.resolvePath(tokens[1]);
+                        if(file!=null) System.out.println(tokens[1]+ " is " +file.getAbsolutePath());
                         else System.out.println(tokens[1] + ": not found");
                     }
                 } else {
@@ -44,16 +51,7 @@ public class CommandExecutor {
                 }
                 break;
             default:
-                
-                String executableResolvedPath = PathResolver.isExecutable(command);
-                if(executableResolvedPath!=null){
-                    tokens[0] = executableResolvedPath;
-                    ProcessRunner.run(tokens);
-                }
-                else{
-                    System.out.println(command + ": command not found");
-                }
-
+                System.out.println(command + ": command not found");
                 break;
         }
     }
