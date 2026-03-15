@@ -9,12 +9,14 @@ public class CommandExecutor {
         if (BuiltInCommands.isBuiltin(keyword)) {
             handleBuiltInCommands(tokens);
         } else {
-            File file = PathResolver.resolvePath(command);
+            File file = PathResolver.resolvePath(keyword);
                 if(file!=null){
                     ProcessRunner.run(tokens, file);
                 }
+                else{
+                    System.out.println(command + ": command not found");
+                }
 
-            System.out.println(command + ": command not found");
         }
     }
 
