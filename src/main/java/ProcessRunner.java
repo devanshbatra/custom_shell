@@ -9,7 +9,9 @@ public class ProcessRunner {
             ProcessBuilder pb = new ProcessBuilder(commandParts);
     
             //to show in output folder
-            pb.directory(file);
+            pb.directory(file.getParentFile());
+
+            pb.inheritIO();
             //run the process
             Process process = pb.start();
     
