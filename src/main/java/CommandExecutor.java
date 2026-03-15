@@ -69,6 +69,9 @@ public class CommandExecutor {
                     Path newDirectory = shellContext.getCurrentDirectory().resolve(path).normalize();
                     shellContext.setCurrentDirectory(newDirectory);
                 }
+                else{
+                    System.out.println("cd: "+tokens[1]+": No such file or directory");
+                }
                 break;
             default:
                 System.out.println(command + ": command not found");
