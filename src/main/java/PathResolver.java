@@ -18,6 +18,7 @@ public class PathResolver {
 
     public static String isExecutable(String filename){
         String resolvedPath = resolvePath(filename);
+        System.out.println("resolved path: "+resolvedPath);
         File file = new File(resolvedPath);
         if(file.canExecute()) return resolvedPath;
         else return null;
