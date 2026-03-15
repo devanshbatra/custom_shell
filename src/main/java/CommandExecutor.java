@@ -1,6 +1,13 @@
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class CommandExecutor {
+    private ShellContext shellContext;
+
+    public CommandExecutor(){
+        shellContext = new ShellContext();
+    }
 
     public void executeCommand(String command) {
         String[] tokens = command.split(" ");
@@ -53,7 +60,15 @@ public class CommandExecutor {
                 }
                 break;
             case "pwd":
-                System.out.println(System.getProperty("user.dir"));
+                System.out.println(shellContext.getCurrentDirectory().toAbsolutePath());
+                break;
+            case "cd":
+                String pathString = tokens[1];
+                Path path = Path.of(pathString);
+                if(Files.exists(path) && Files.isDirectory(path)){
+                    Path newDirectory = shellContext.getCurrentDirectory().resolve(path).normalize();
+                    shellContext.setCurrentDirectory(newDirectory);
+                }
                 break;
             default:
                 System.out.println(command + ": command not found");
