@@ -65,8 +65,8 @@ public class CommandExecutor {
             case "cd":
                 String pathString = tokens[1];
                 Path path = Path.of(pathString);
-                if(Files.exists(path) && Files.isDirectory(path)){
-                    Path newDirectory = shellContext.getCurrentDirectory().resolve(path).normalize();
+                Path newDirectory = shellContext.getCurrentDirectory().resolve(path).normalize();
+                if(Files.exists(newDirectory) && Files.isDirectory(newDirectory)){
                     shellContext.setCurrentDirectory(newDirectory);
                 }
                 else{
