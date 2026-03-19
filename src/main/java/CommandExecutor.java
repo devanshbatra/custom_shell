@@ -64,6 +64,12 @@ public class CommandExecutor {
                 break;
             case "cd":
                 String pathString = tokens[1];
+
+                if(pathString.equals("~")){
+                    shellContext.setCurrentDirectory(Path.of(System.getProperty("user.dir")));
+                    break;
+                }
+
                 Path inputPath = Path.of(pathString);
                 Path newDirectory;
                 if(inputPath.isAbsolute()){
