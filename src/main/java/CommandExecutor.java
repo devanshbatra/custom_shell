@@ -66,7 +66,7 @@ public class CommandExecutor {
                 String pathString = tokens[1];
 
                 if(pathString.equals("~")){
-                    shellContext.setCurrentDirectory(Path.of(System.getProperty("user.dir")));
+                    shellContext.setCurrentDirectory(shellContext.getHomeDirectory());
                     break;
                 }
 
