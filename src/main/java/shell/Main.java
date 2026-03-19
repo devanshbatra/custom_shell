@@ -1,3 +1,4 @@
+package shell;
 import java.util.Scanner;
 
 public class Main {
