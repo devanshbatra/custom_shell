@@ -2,10 +2,13 @@ import java.nio.file.Path;
 
 public class ShellContext {
     private Path currentDirectory;
-    private Path homeDirecotry;
+    private Path homeDirectory;
     public ShellContext(){
         String homePath = System.getenv("HOME");
-        homeDirecotry = Path.of(homePath);
+        if(!homePath.isEmpty()){
+            homeDirectory = Path.of(homePath);
+        }
+        else homeDirectory = null;
         currentDirectory = Path.of(System.getProperty("user.dir"));
     }
 
@@ -13,7 +16,7 @@ public class ShellContext {
         return currentDirectory;
     }
     public Path getHomeDirectory(){
-        return homeDirecotry;
+        return homeDirectory;
     }
 
     public void setCurrentDirectory(Path newDir){
