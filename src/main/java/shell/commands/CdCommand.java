@@ -2,13 +2,14 @@ package shell.commands;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 import shell.ShellContext;
 
 public class CdCommand implements BuiltinCommand {
     @Override
-    public void runCommand(String[] tokens, ShellContext shellContext) {
-        String pathString = tokens[1];
+    public void runCommand(ArrayList<String> tokens, ShellContext shellContext) {
+        String pathString = tokens.get(1);
 
         if (pathString.equals("~")) {
             shellContext.setCurrentDirectory(shellContext.getHomeDirectory());
@@ -25,7 +26,7 @@ public class CdCommand implements BuiltinCommand {
         if (Files.exists(newDirectory) && Files.isDirectory(newDirectory)) {
             shellContext.setCurrentDirectory(newDirectory);
         } else {
-            System.out.println("cd: " + tokens[1] + ": No such file or directory");
+            System.out.println("cd: " + tokens.get(1) + ": No such file or directory");
         }
     }
 }
