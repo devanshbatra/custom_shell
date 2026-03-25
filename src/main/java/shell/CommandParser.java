@@ -16,7 +16,14 @@ public class CommandParser {
         for(int i=0; i<n; i++){
             char ch = command.charAt(i);
             
-            if(ch==' '){
+            if(ch=='\\'){
+                if(i<n-1){
+                    i++;
+                    curr+=command.charAt(i);
+                }
+                else curr+=ch;
+            }
+            else if(ch==' '){
                 if(inQuotes || inDoubleQuotes) curr+=ch;
                 else{
                     if(curr.length()>0) tokens.add(curr);
