@@ -12,19 +12,27 @@ public class CommandParser {
         
         int n = command.length();
         boolean inQuotes = false;
+        boolean inDoubleQuotes = false;
         for(int i=0; i<n; i++){
             char ch = command.charAt(i);
             
             if(ch==' '){
-                if(inQuotes) curr+=ch;
+                if(inQuotes || inDoubleQuotes) curr+=ch;
                 else{
                     if(curr.length()>0) tokens.add(curr);
                     curr = "";
                 }
             }
+            else if(ch=='\"'){
+                inDoubleQuotes = !inDoubleQuotes;
+            }
 
             else if(ch=='\''){
-                inQuotes = !inQuotes;
+                if(!inDoubleQuotes)
+                    inQuotes = !inQuotes;
+                else{
+                    curr+=ch;
+                }
             }
             else{
                 curr+=ch;
