@@ -14,6 +14,7 @@ public class CdCommand implements BuiltinCommand {
 
         if (pathString.equals("~")) {
             shellContext.setCurrentDirectory(shellContext.getHomeDirectory());
+            return null;
         }
 
         Path inputPath = Path.of(pathString);
