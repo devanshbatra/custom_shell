@@ -34,6 +34,7 @@ public class CommandExecutor {
         String output = "";
         if (shellContext.getCommandRegistry().isBuiltin(keyword)) {
             output = handleBuiltInCommands(commandTokens);
+            if(output==null) return;
             if (filename != null) {
                 FileWriter.writeToFile(filename, output);
             } else {
@@ -43,6 +44,7 @@ public class CommandExecutor {
             File file = PathResolver.resolvePath(keyword);
             if (file != null) {
                 output = ProcessRunner.run(commandTokens, file);
+                if(output==null) return;
                 if (filename != null) {
                     FileWriter.writeToFile(filename, output);
                 } else {

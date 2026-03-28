@@ -18,9 +18,15 @@ public class ProcessRunner {
             //run the process
             Process process = pb.start();
             String output = new String(process.getInputStream().readAllBytes());
+            String stdErr = new String(process.getErrorStream().readAllBytes());
     
             //wait the thread till process completes
             process.waitFor();
+            if(stdErr!=null && !stdErr.isEmpty()){
+                System.out.println(stdErr);
+                return null;
+            }
+
             return output;
         }
         catch(IOException | InterruptedException e){
