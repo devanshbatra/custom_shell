@@ -2,10 +2,11 @@ package shell;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 public class ProcessRunner {
     
-    public static void run(ArrayList<String> commandParts, File file){
+    public static void run(List<String> commandParts, File file){
 
         try{
             ProcessBuilder pb = new ProcessBuilder(commandParts);

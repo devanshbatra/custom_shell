@@ -3,17 +3,17 @@ package shell.commands;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.List;
 
 import shell.ShellContext;
 
 public class CdCommand implements BuiltinCommand {
     @Override
-    public void runCommand(ArrayList<String> tokens, ShellContext shellContext) {
+    public String runCommand(List<String> tokens, ShellContext shellContext) {
         String pathString = tokens.get(1);
 
         if (pathString.equals("~")) {
             shellContext.setCurrentDirectory(shellContext.getHomeDirectory());
-            return;
         }
 
         Path inputPath = Path.of(pathString);
@@ -28,5 +28,6 @@ public class CdCommand implements BuiltinCommand {
         } else {
             System.out.println("cd: " + tokens.get(1) + ": No such file or directory");
         }
+        return null;
     }
 }

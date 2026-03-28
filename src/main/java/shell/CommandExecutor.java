@@ -3,6 +3,7 @@ import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.List;
 
 public class CommandExecutor {
     private ShellContext shellContext;
@@ -14,11 +15,28 @@ public class CommandExecutor {
     }
 
     public void executeCommand(String command) {
-        ArrayList<String> tokens = CommandParser.parse(command);
+        List<String> tokens = CommandParser.parse(command);
         String keyword = tokens.get(0);
 
+        //check redirection
+        int redirectIndex = -1;
+        redirectIndex = tokens.indexOf(">");
+        List<String> commandTokens = tokens;
+        String filename = null;
+        if(redirectIndex==-1) redirectIndex = tokens.indexOf("1>");
+        if(redirectIndex!=-1){
+            filename = tokens.get(redirectIndex+1);
+            commandTokens = tokens.subList(0, redirectIndex);;
+        }
+
         if (shellContext.getCommandRegistry().isBuiltin(keyword)) {
-            handleBuiltInCommands(tokens);
+            String output = handleBuiltInCommands(commandTokens);
+            if(filename!=null){
+                FileWriter.writeToFile(filename, output);
+            }
+            else{
+                System.out.println(output);
+            }
         } else {
             File file = PathResolver.resolvePath(keyword);
                 if(file!=null){
@@ -31,10 +49,9 @@ public class CommandExecutor {
         }
     }
 
-    public void handleBuiltInCommands(ArrayList<String> tokens) {
+    public String handleBuiltInCommands(List<String> tokens) {
         String command = tokens.get(0);
-        commandRegistry.getCommandRegister().get(command).runCommand(tokens, shellContext);
-    
+        return commandRegistry.getCommandRegister().get(command).runCommand(tokens, shellContext);
     }
 
 }

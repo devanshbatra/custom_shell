@@ -6,13 +6,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.List;
 
-public class Redirection {
+public class FileWriter {
     
-    public static void redirectResult(ArrayList<String> tokens, int redirectIndex, String output){
+    public static void writeToFile(String filename, String output){
         try{
-            //get filename
-            String filename = tokens.get(redirectIndex+1);
             Path path = Path.of(filename);
     
             Files.writeString(
@@ -24,10 +23,10 @@ public class Redirection {
 
         }
         catch(IOException e){
-
+            e.printStackTrace();
         }
         catch(Exception e){
-
+            e.printStackTrace();
         }
 
 
