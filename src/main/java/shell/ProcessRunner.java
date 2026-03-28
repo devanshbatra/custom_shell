@@ -14,7 +14,7 @@ public class ProcessRunner {
             //to show in output folder
             pb.directory(file.getParentFile());
 
-            pb.inheritIO();
+            // pb.inheritIO();
             //run the process
             Process process = pb.start();
     
