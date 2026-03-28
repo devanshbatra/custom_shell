@@ -23,7 +23,7 @@ public class ProcessRunner {
             //wait the thread till process completes
             process.waitFor();
             if(stdErr!=null && !stdErr.isEmpty()){
-                System.out.println(stdErr);
+                System.out.print(stdErr);
                 return null;
             }
 
