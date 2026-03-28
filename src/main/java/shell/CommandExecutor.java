@@ -42,7 +42,7 @@ public class CommandExecutor {
         } else {
             File file = PathResolver.resolvePath(keyword);
             if (file != null) {
-                ProcessRunner.run(commandTokens, file);
+                ProcessRunner.run(tokens, file);
             } else {
                 System.out.println(command + ": command not found");
             }
