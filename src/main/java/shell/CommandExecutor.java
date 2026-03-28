@@ -31,7 +31,7 @@ public class CommandExecutor {
             ;
         }
         String keyword = commandTokens.get(0);
-        String output = "";
+        String output = null;
         if (shellContext.getCommandRegistry().isBuiltin(keyword)) {
             output = handleBuiltInCommands(commandTokens);
         } else {
