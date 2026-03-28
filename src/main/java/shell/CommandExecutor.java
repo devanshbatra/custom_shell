@@ -18,7 +18,7 @@ public class CommandExecutor {
     public void executeCommand(String command) {
         List<String> tokens = CommandParser.parse(command);
         List<String> commandTokens = tokens;
-        
+
         // check redirection
         int redirectIndex = -1;
         redirectIndex = tokens.indexOf(">");
@@ -34,29 +34,27 @@ public class CommandExecutor {
         String output = "";
         if (shellContext.getCommandRegistry().isBuiltin(keyword)) {
             output = handleBuiltInCommands(commandTokens);
-            if(output==null) return;
-            if (filename != null) {
-                FileWriter.writeToFile(filename, output);
-            } else {
-                System.out.println(output);
-            }
         } else {
             File file = PathResolver.resolvePath(keyword);
             if (file != null) {
                 output = ProcessRunner.run(commandTokens, file);
-                if(output==null) return;
-                if (filename != null) {
-                    FileWriter.writeToFile(filename, output);
-                } else {
-                    if(!output.endsWith("\n")) System.out.println(output);
-                    else System.out.print(output);
-                }
             } else {
                 System.out.println(command + ": command not found");
             }
 
         }
 
+        if (output == null)
+            return;
+        if (filename != null) {
+            FileWriter.writeToFile(filename, output);
+        } 
+        else {
+            if (!output.endsWith("\n"))
+                System.out.println(output);
+            else
+                System.out.print(output);
+        }
 
     }
 
