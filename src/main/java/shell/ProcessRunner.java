@@ -17,6 +17,8 @@ public class ProcessRunner {
             // pb.inheritIO();
             //run the process
             Process process = pb.start();
+            String output = new String(process.getInputStream().readAllBytes());
+            System.out.println(output);
     
             //wait the thread till process completes
             process.waitFor();
