@@ -34,10 +34,20 @@ public class CommandExecutor {
         String output = "";
         if (shellContext.getCommandRegistry().isBuiltin(keyword)) {
             output = handleBuiltInCommands(commandTokens);
+            if (filename != null) {
+                FileWriter.writeToFile(filename, output);
+            } else {
+                System.out.print(output);
+            }
         } else {
             File file = PathResolver.resolvePath(keyword);
             if (file != null) {
                 output = ProcessRunner.run(tokens, file);
+                if (filename != null) {
+                    FileWriter.writeToFile(filename, output);
+                } else {
+                    System.out.print(output);
+                }
             } else {
                 System.out.println(command + ": command not found");
             }
@@ -47,7 +57,7 @@ public class CommandExecutor {
         if (filename != null) {
             FileWriter.writeToFile(filename, output);
         } else {
-            System.out.println(output);
+            System.out.print(output);
         }
 
     }
