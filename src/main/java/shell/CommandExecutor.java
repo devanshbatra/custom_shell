@@ -42,7 +42,7 @@ public class CommandExecutor {
         } else {
             File file = PathResolver.resolvePath(keyword);
             if (file != null) {
-                output = ProcessRunner.run(tokens, file);
+                output = ProcessRunner.run(commandTokens, file);
                 if (filename != null) {
                     FileWriter.writeToFile(filename, output);
                 } else {
