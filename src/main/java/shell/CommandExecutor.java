@@ -1,4 +1,5 @@
 package shell;
+
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -9,7 +10,7 @@ public class CommandExecutor {
     private ShellContext shellContext;
     private CommandRegistry commandRegistry;
 
-    public CommandExecutor(){
+    public CommandExecutor() {
         commandRegistry = new CommandRegistry();
         shellContext = new ShellContext(commandRegistry);
     }
@@ -18,35 +19,37 @@ public class CommandExecutor {
         List<String> tokens = CommandParser.parse(command);
         String keyword = tokens.get(0);
 
-        //check redirection
+        // check redirection
         int redirectIndex = -1;
         redirectIndex = tokens.indexOf(">");
         List<String> commandTokens = tokens;
         String filename = null;
-        if(redirectIndex==-1) redirectIndex = tokens.indexOf("1>");
-        if(redirectIndex!=-1){
-            filename = tokens.get(redirectIndex+1);
-            commandTokens = tokens.subList(0, redirectIndex);;
+        if (redirectIndex == -1)
+            redirectIndex = tokens.indexOf("1>");
+        if (redirectIndex != -1) {
+            filename = tokens.get(redirectIndex + 1);
+            commandTokens = tokens.subList(0, redirectIndex);
+            ;
         }
-
+        String output = "";
         if (shellContext.getCommandRegistry().isBuiltin(keyword)) {
-            String output = handleBuiltInCommands(commandTokens);
-            if(filename!=null){
-                FileWriter.writeToFile(filename, output);
-            }
-            else{
-                System.out.println(output);
-            }
+            output = handleBuiltInCommands(commandTokens);
         } else {
             File file = PathResolver.resolvePath(keyword);
-                if(file!=null){
-                    ProcessRunner.run(tokens, file);
-                }
-                else{
-                    System.out.println(command + ": command not found");
-                }
+            if (file != null) {
+                output = ProcessRunner.run(tokens, file);
+            } else {
+                System.out.println(command + ": command not found");
+            }
 
         }
+
+        if (filename != null) {
+            FileWriter.writeToFile(filename, output);
+        } else {
+            System.out.println(output);
+        }
+
     }
 
     public String handleBuiltInCommands(List<String> tokens) {

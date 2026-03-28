@@ -6,7 +6,7 @@ import java.util.List;
 
 public class ProcessRunner {
     
-    public static void run(List<String> commandParts, File file){
+    public static String run(List<String> commandParts, File file){
 
         try{
             ProcessBuilder pb = new ProcessBuilder(commandParts);
@@ -18,17 +18,16 @@ public class ProcessRunner {
             //run the process
             Process process = pb.start();
             String output = new String(process.getInputStream().readAllBytes());
-            System.out.println(output);
     
             //wait the thread till process completes
             process.waitFor();
-
+            return output;
         }
         catch(IOException | InterruptedException e){
-            e.printStackTrace();
+            return e.getMessage();
         }
         catch(Exception e){
-            e.printStackTrace();
+            return e.getMessage();
         }
 
     }
