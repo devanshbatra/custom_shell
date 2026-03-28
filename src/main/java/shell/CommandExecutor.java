@@ -17,12 +17,11 @@ public class CommandExecutor {
 
     public void executeCommand(String command) {
         List<String> tokens = CommandParser.parse(command);
-        String keyword = tokens.get(0);
-
+        List<String> commandTokens = tokens;
+        
         // check redirection
         int redirectIndex = -1;
         redirectIndex = tokens.indexOf(">");
-        List<String> commandTokens = tokens;
         String filename = null;
         if (redirectIndex == -1)
             redirectIndex = tokens.indexOf("1>");
@@ -31,6 +30,7 @@ public class CommandExecutor {
             commandTokens = tokens.subList(0, redirectIndex);
             ;
         }
+        String keyword = commandTokens.get(0);
         String output = "";
         if (shellContext.getCommandRegistry().isBuiltin(keyword)) {
             output = handleBuiltInCommands(commandTokens);
@@ -54,11 +54,6 @@ public class CommandExecutor {
 
         }
 
-        if (filename != null) {
-            FileWriter.writeToFile(filename, output);
-        } else {
-            System.out.print(output);
-        }
 
     }
 
