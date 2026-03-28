@@ -24,7 +24,6 @@ public class ProcessRunner {
             process.waitFor();
             if(stdErr!=null && !stdErr.isEmpty()){
                 System.out.print(stdErr);
-                return null;
             }
 
             return output;
