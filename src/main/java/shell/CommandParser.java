@@ -19,6 +19,7 @@ public class CommandParser {
             if(ch=='\\'){
                 if(i<n-1 && !inQuotes){
                     i++;
+                    if(inDoubleQuotes){}
                     curr+=command.charAt(i);
                 }
                 else curr+=ch;
