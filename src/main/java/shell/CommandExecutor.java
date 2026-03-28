@@ -37,7 +37,7 @@ public class CommandExecutor {
             if (filename != null) {
                 FileWriter.writeToFile(filename, output);
             } else {
-                System.out.print(output);
+                System.out.println(output);
             }
         } else {
             File file = PathResolver.resolvePath(keyword);
@@ -46,7 +46,8 @@ public class CommandExecutor {
                 if (filename != null) {
                     FileWriter.writeToFile(filename, output);
                 } else {
-                    System.out.print(output);
+                    if(!output.endsWith("\n")) System.out.println(output);
+                    else System.out.print(output);
                 }
             } else {
                 System.out.println(command + ": command not found");
