@@ -41,6 +41,26 @@ public class CommandExecutor {
             commandTokens = tokens.subList(0, errorRedirectIndex);
         }
 
+        //check append redirection
+        boolean appendOutput = false;
+        int appendOutputIndex = -1;
+        appendOutputIndex = tokens.indexOf(">>");
+        if(appendOutputIndex==-1) appendOutputIndex = tokens.indexOf("1>>");
+        if(appendOutputIndex!=-1){
+            appendOutput = true;
+            filename = tokens.get(appendOutputIndex+1);
+            commandTokens = tokens.subList(0, appendOutputIndex);
+        }
+
+        int appendErrorIndex = -1;
+        boolean appendError = false;
+        appendErrorIndex = tokens.indexOf("2>>");
+        if(appendErrorIndex!=-1){
+            appendError = true;
+            errorFilename = tokens.get(appendErrorIndex+1);
+            commandTokens = tokens.subList(0, appendErrorIndex);
+        }
+
         String keyword = commandTokens.get(0);
         CommandResult commandResult;
 
@@ -59,8 +79,8 @@ public class CommandExecutor {
         String output = commandResult.getMsg();
         String error = commandResult.getError();
         
-        publishMsg(output, filename);
-        publishMsg(error, errorFilename);
+        publishMsg(output, filename, appendOutput);
+        publishMsg(error, errorFilename, appendError);
 
     }
 
@@ -70,9 +90,9 @@ public class CommandExecutor {
     }
 
 
-    public void publishMsg(String msg, String filename){
+    public void publishMsg(String msg, String filename, boolean append){
         if (filename != null) {
-            FileWriter.writeToFile(filename, msg);
+            FileWriter.writeToFile(filename, msg, append);
         } 
         else if(!msg.isEmpty()) {
             if (!msg.endsWith("\n"))
