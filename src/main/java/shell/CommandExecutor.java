@@ -76,7 +76,7 @@ public class CommandExecutor {
 
     public void publishMsg(String msg, String filename){
         if (filename != null) {
-            System.out.println(msg);
+            System.out.println(msg+" "+filename);
             FileWriter.writeToFile(filename, msg);
         } 
         else {
