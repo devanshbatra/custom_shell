@@ -20,7 +20,7 @@ public class EchoCommand implements BuiltinCommand {
             if (i < commandSize - 1)
                 output+=" ";
         }
-        return new CommandResult(output, "");
+        return new CommandResult(output+"\n", "");
 
     }
 }
