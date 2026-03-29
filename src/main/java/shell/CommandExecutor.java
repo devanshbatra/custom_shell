@@ -30,7 +30,6 @@ public class CommandExecutor {
         if (redirectIndex != -1) {
             filename = tokens.get(redirectIndex + 1);
             commandTokens = tokens.subList(0, redirectIndex);
-            ;
         }
 
         //check error redirection
