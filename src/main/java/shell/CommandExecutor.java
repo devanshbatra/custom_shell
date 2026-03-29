@@ -61,7 +61,6 @@ public class CommandExecutor {
         
         publishMsg(output, filename);
         publishMsg(error, errorFilename);
-        
 
     }
 
@@ -75,7 +74,7 @@ public class CommandExecutor {
         if (filename != null) {
             FileWriter.writeToFile(filename, msg);
         } 
-        else {
+        else if(!msg.isEmpty()) {
             if (!msg.endsWith("\n"))
                 System.out.println(msg);
             else
