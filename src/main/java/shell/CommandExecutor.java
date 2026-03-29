@@ -59,7 +59,7 @@ public class CommandExecutor {
         String output = commandResult.getMsg();
         String error = commandResult.getError();
         if(!output.isEmpty()){
-            publishMsg(keyword, filename);
+            publishMsg(output, filename);
         }
 
         if(!error.isEmpty()){
