@@ -3,6 +3,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import shell.ShellContext;
+import shell.models.CommandResult;
 public interface BuiltinCommand {
-    public String runCommand(List<String> tokens, ShellContext shellContext);
+    public CommandResult runCommand(List<String> tokens, ShellContext shellContext);
 }

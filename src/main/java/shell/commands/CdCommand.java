@@ -6,15 +6,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 import shell.ShellContext;
+import shell.models.CommandResult;
 
 public class CdCommand implements BuiltinCommand {
     @Override
-    public String runCommand(List<String> tokens, ShellContext shellContext) {
+    public CommandResult runCommand(List<String> tokens, ShellContext shellContext) {
         String pathString = tokens.get(1);
 
         if (pathString.equals("~")) {
             shellContext.setCurrentDirectory(shellContext.getHomeDirectory());
-            return null;
+            return new CommandResult("", "");
         }
 
         Path inputPath = Path.of(pathString);
@@ -26,9 +27,9 @@ public class CdCommand implements BuiltinCommand {
         }
         if (Files.exists(newDirectory) && Files.isDirectory(newDirectory)) {
             shellContext.setCurrentDirectory(newDirectory);
+            return new CommandResult("", "");
         } else {
-            System.out.println("cd: " + tokens.get(1) + ": No such file or directory");
+            return new CommandResult("", "cd: " + tokens.get(1) + ": No such file or directory");
         }
-        return null;
     }
 }

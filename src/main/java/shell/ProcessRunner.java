@@ -4,9 +4,11 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import shell.models.CommandResult;
+
 public class ProcessRunner {
     
-    public static String run(List<String> commandParts, File file){
+    public static CommandResult run(List<String> commandParts, File file){
 
         try{
             ProcessBuilder pb = new ProcessBuilder(commandParts);
@@ -22,17 +24,14 @@ public class ProcessRunner {
     
             //wait the thread till process completes
             process.waitFor();
-            if(stdErr!=null && !stdErr.isEmpty()){
-                System.out.print(stdErr);
-            }
 
-            return output;
+            return new CommandResult(output, stdErr);
         }
         catch(IOException | InterruptedException e){
-            return e.getMessage();
+            return new CommandResult("", e.getMessage());
         }
         catch(Exception e){
-            return e.getMessage();
+            return new CommandResult("", e.getMessage());
         }
 
     }

@@ -5,10 +5,11 @@ import java.util.List;
 
 import shell.FileWriter;
 import shell.ShellContext;
+import shell.models.CommandResult;
 
 public class EchoCommand implements BuiltinCommand {
     @Override
-    public String runCommand(List<String> tokens, ShellContext shellContext) {
+    public CommandResult runCommand(List<String> tokens, ShellContext shellContext) {
         int commandSize = tokens.size();
         String output="";
         int i = 0;
@@ -19,7 +20,7 @@ public class EchoCommand implements BuiltinCommand {
             if (i < commandSize - 1)
                 output+=" ";
         }
-        return output;
+        return new CommandResult(output, "");
 
     }
 }

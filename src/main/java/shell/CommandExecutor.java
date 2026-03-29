@@ -6,6 +6,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+import shell.models.CommandResult;
+
 public class CommandExecutor {
     private ShellContext shellContext;
     private CommandRegistry commandRegistry;
@@ -30,37 +32,59 @@ public class CommandExecutor {
             commandTokens = tokens.subList(0, redirectIndex);
             ;
         }
+
+        //check error redirection
+        int errorRedirectIndex= -1;
+        errorRedirectIndex = tokens.indexOf("2>");
+        String errorFilename = null;
+        if (errorRedirectIndex != -1) {
+            errorFilename = tokens.get(errorRedirectIndex + 1);
+            commandTokens = tokens.subList(0, errorRedirectIndex);
+        }
+
         String keyword = commandTokens.get(0);
-        String output = null;
+        CommandResult commandResult;
+
         if (shellContext.getCommandRegistry().isBuiltin(keyword)) {
-            output = handleBuiltInCommands(commandTokens);
+            commandResult = handleBuiltInCommands(commandTokens);
         } else {
             File file = PathResolver.resolvePath(keyword);
             if (file != null) {
-                output = ProcessRunner.run(commandTokens, file);
+                commandResult = ProcessRunner.run(commandTokens, file);
             } else {
-                System.out.println(command + ": command not found");
+                commandResult = new CommandResult("", command + ": command not found");
             }
 
         }
 
-        if (output == null)
-            return;
-        if (filename != null) {
-            FileWriter.writeToFile(filename, output);
-        } 
-        else {
-            if (!output.endsWith("\n"))
-                System.out.println(output);
-            else
-                System.out.print(output);
+        String output = commandResult.getMsg();
+        String error = commandResult.getError();
+        if(!output.isEmpty()){
+            publishMsg(keyword, filename);
+        }
+
+        if(!error.isEmpty()){
+            publishMsg(error, errorFilename);
         }
 
     }
 
-    public String handleBuiltInCommands(List<String> tokens) {
+    public CommandResult handleBuiltInCommands(List<String> tokens) {
         String command = tokens.get(0);
         return commandRegistry.getCommandRegister().get(command).runCommand(tokens, shellContext);
+    }
+
+
+    public void publishMsg(String msg, String filename){
+        if (filename != null) {
+            FileWriter.writeToFile(filename, msg);
+        } 
+        else {
+            if (!msg.endsWith("\n"))
+                System.out.println(msg);
+            else
+                System.out.print(msg);
+        }
     }
 
 }

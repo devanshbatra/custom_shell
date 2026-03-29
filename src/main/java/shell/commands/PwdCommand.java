@@ -4,10 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import shell.ShellContext;
+import shell.models.CommandResult;
 
 public class PwdCommand implements BuiltinCommand {
     @Override
-    public String runCommand(List<String> tokens, ShellContext shellContext) {
-        return shellContext.getCurrentDirectory().toAbsolutePath().toString();
+    public CommandResult runCommand(List<String> tokens, ShellContext shellContext) {
+        return new CommandResult(
+            shellContext.getCurrentDirectory().toAbsolutePath().toString(),
+            ""
+        );
     }
 }
