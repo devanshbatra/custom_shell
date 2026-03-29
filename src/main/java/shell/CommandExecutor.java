@@ -80,7 +80,7 @@ public class CommandExecutor {
         } 
         else {
             if (!msg.endsWith("\n"))
-                System.out.println(msg);
+                System.out.println("hello"+msg);
             else
                 System.out.print(msg);
         }
