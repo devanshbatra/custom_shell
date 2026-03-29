@@ -24,6 +24,7 @@ public class ProcessRunner {
     
             //wait the thread till process completes
             process.waitFor();
+            if(commandParts.get(0).equals("cat")) System.out.println(">>>>"+output);
             return new CommandResult(output, stdErr);
         }
         catch(IOException | InterruptedException e){
