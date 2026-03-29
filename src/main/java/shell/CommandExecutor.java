@@ -58,13 +58,10 @@ public class CommandExecutor {
 
         String output = commandResult.getMsg();
         String error = commandResult.getError();
-        if(!output.isEmpty()){
-            publishMsg(output, filename);
-        }
-
-        if(!error.isEmpty()){
-            publishMsg(error, errorFilename);
-        }
+        
+        publishMsg(output, filename);
+        publishMsg(error, errorFilename);
+        
 
     }
 
