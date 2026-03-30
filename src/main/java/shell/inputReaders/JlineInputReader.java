@@ -26,6 +26,9 @@ public class JlineInputReader implements InputReader {
                     candidates.add(new Candidate(cmd));
                 }
             }
+            if(candidates.isEmpty()){
+                System.out.print("\u0007");
+            }
         };
 
         DefaultParser parser = new DefaultParser();
