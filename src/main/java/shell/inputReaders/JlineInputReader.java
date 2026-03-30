@@ -1,8 +1,8 @@
 package shell.inputReaders;
 
-import java.io.IOError;
 import java.io.IOException;
 import java.util.List;
+import java.util.Set;
 
 import org.jline.reader.Completer;
 import org.jline.reader.Candidate;
@@ -13,15 +13,24 @@ import org.jline.reader.impl.DefaultParser;
 import org.jline.terminal.Terminal;
 import org.jline.terminal.TerminalBuilder;
 
+import shell.CommandRegistry;
+import shell.PathResolver;
+
 public class JlineInputReader implements InputReader {
     LineReader reader;
 
-    public JlineInputReader() throws IOException {
+    public JlineInputReader(CommandRegistry commandRegistry) throws IOException {
+        Set<String> commands = commandRegistry.getCommandRegister().keySet();
+        Set<String> executables = PathResolver.getAllExecutables();
 
         Completer completer = (LineReader reader, ParsedLine line, List<Candidate> candidates) -> {
             String word = line.word();
-            List<String> commands = List.of("cd", "pwd", "echo", "exit");
             for (String cmd : commands) {
+                if (cmd.startsWith(word)) {
+                    candidates.add(new Candidate(cmd));
+                }
+            }
+            for (String cmd : executables) {
                 if (cmd.startsWith(word)) {
                     candidates.add(new Candidate(cmd));
                 }

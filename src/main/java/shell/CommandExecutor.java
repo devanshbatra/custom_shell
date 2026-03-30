@@ -12,8 +12,8 @@ public class CommandExecutor {
     private ShellContext shellContext;
     private CommandRegistry commandRegistry;
 
-    public CommandExecutor() {
-        commandRegistry = new CommandRegistry();
+    public CommandExecutor(CommandRegistry commandRegistry) {
+        this.commandRegistry = commandRegistry;
         shellContext = new ShellContext(commandRegistry);
     }
 
