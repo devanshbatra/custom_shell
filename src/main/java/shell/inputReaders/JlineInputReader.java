@@ -9,6 +9,7 @@ import org.jline.reader.Candidate;
 import org.jline.reader.LineReader;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.reader.ParsedLine;
+import org.jline.reader.impl.DefaultParser;
 import org.jline.terminal.Terminal;
 import org.jline.terminal.TerminalBuilder;
 
@@ -27,10 +28,14 @@ public class JlineInputReader implements InputReader {
             }
         };
 
+        DefaultParser parser = new DefaultParser();
+        parser.setEscapeChars(null);
+
         Terminal terminal = TerminalBuilder.builder().system(true).jna(true).dumb(true).build();
         reader = LineReaderBuilder.builder()
                 .terminal(terminal)
                 .completer(completer)
+                .parser(parser)
                 .build();
     }
 
