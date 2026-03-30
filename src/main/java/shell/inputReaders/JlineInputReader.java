@@ -49,6 +49,8 @@ public class JlineInputReader implements InputReader {
                 .completer(completer)
                 .parser(parser)
                 .build();
+        reader.setOpt(LineReader.Option.AUTO_LIST);
+        reader.setOpt(LineReader.Option.AUTO_MENU);
     }
 
     public String readLine(String prompt) {
