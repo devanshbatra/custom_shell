@@ -87,7 +87,7 @@ public class JlineInputReader implements InputReader {
                 String completion = candidates.get(0).value();
 
                 buffer.clear();
-                buffer.write(completion);
+                buffer.write(completion+" ");
 
                 tabState.count = 0;
                 return true;
