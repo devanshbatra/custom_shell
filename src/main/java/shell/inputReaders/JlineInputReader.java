@@ -45,7 +45,7 @@ public class JlineInputReader implements InputReader {
             if (candidates.isEmpty()) {
                 System.out.print("\u0007");
             }
-            if(candidates.get(0).value().equals("echo")) System.out.println("returning echo"+candidates.size());
+            if(candidates.get(0).value().equals("echo")) System.out.println("returning echo"+candidates.get(1));
         };
 
         DefaultParser parser = new DefaultParser();
