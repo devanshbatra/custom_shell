@@ -85,7 +85,7 @@ public class JlineInputReader implements InputReader {
 
             if (candidates.size() == 1) {
                 String completion = candidates.get(0).value();
-                if(completer.equals("echo")) System.out.print("recieved e");
+                if(completion.equals("echo")) System.out.print("recieved e");
                 
                 buffer.clear();
                 buffer.write(completion+" ");
