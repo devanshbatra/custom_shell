@@ -93,6 +93,16 @@ public class JlineInputReader implements InputReader {
                 tabState.count = 0;
                 return true;
             }
+            
+            //find longest common prefix
+            String longestCommonPrefix = findLongestCommonPrefix(candidates);
+            if(!longestCommonPrefix.isEmpty() && !longestCommonPrefix.equals(tabState.lastBuffer)){
+                // System.out.println("got prefix: "+longestCommonPrefix);
+                buffer.clear();
+                buffer.write(longestCommonPrefix);
+                tabState.count = 0;
+                return true;
+            }
 
             //Case 2: Multiple matches
             if (tabState.count == 1) {
@@ -123,6 +133,32 @@ public class JlineInputReader implements InputReader {
 
         // Bind TAB to your widget
         keyMap.bind(new Reference("custom-tab-handler"), "\t");
+    }
+
+    public String findLongestCommonPrefix(List<Candidate> candidates){
+        String ans = "";
+        int n = candidates.size();
+        int index = 0;
+        boolean overflow = false;
+        while(true){
+            char currentChar = ' ';
+            for(int i=0; i<n; i++){
+                String curr = candidates.get(i).value();
+                if(curr.length()>index && (currentChar==' ' || curr.charAt(index)==currentChar) ){
+                    if(currentChar==' ') currentChar = curr.charAt(index);
+                }
+                else{
+                    overflow = true;
+                    break;
+                }
+
+            }
+            index++;
+            if(overflow) break;
+            else ans+=currentChar;
+
+        }
+        return ans;
     }
 
     public String readLine(String prompt) {
