@@ -13,7 +13,17 @@ public class HistoryCommand implements BuiltinCommand {
         List<String> history = manager.getHistory();
         String output = "";
         int n = history.size();
-        for(int i=0; i<n; i++){
+        int limit = n;
+        try{
+            if(tokens.size()>1){
+                limit = Integer.parseInt(tokens.get(1));
+            }
+        }
+        catch(NumberFormatException e){
+            System.out.println("invalid input: History expects a number argument");
+        }
+
+        for(int i=Math.max(0, n-limit-1); i<n; i++){
             output += ((i+1)+" "+history.get(i)+"\n");
         }
 
