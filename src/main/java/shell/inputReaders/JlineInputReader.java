@@ -34,7 +34,6 @@ public class JlineInputReader implements InputReader {
             String word = line.word();
             for (String cmd : commands) {
                 if (cmd.startsWith(word)) {
-                    System.out.print("added "+cmd);
                     candidates.add(new Candidate(cmd));
                 }
             }
@@ -86,6 +85,7 @@ public class JlineInputReader implements InputReader {
 
             if (candidates.size() == 1) {
                 String completion = candidates.get(0).value();
+                if(completer.equals("echo")) System.out.print("recieved e");
                 
                 buffer.clear();
                 buffer.write(completion+" ");
