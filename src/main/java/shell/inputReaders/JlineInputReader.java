@@ -3,6 +3,7 @@ package shell.inputReaders;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -29,15 +30,13 @@ public class JlineInputReader implements InputReader {
     public JlineInputReader(CommandRegistry commandRegistry) throws IOException {
         Set<String> commands = commandRegistry.getCommandRegister().keySet();
         Set<String> executables = PathResolver.getAllExecutables();
+        Set<String> uniqueCommands  = new HashSet<>();
+        uniqueCommands.addAll(commands);
+        uniqueCommands.addAll(executables);
 
         Completer completer = (LineReader reader, ParsedLine line, List<Candidate> candidates) -> {
             String word = line.word();
-            for (String cmd : commands) {
-                if (cmd.startsWith(word)) {
-                    candidates.add(new Candidate(cmd));
-                }
-            }
-            for (String cmd : executables) {
+            for (String cmd : uniqueCommands) {
                 if (cmd.startsWith(word)) {
                     candidates.add(new Candidate(cmd));
                 }
@@ -45,7 +44,7 @@ public class JlineInputReader implements InputReader {
             if (candidates.isEmpty()) {
                 System.out.print("\u0007");
             }
-            if(candidates.get(0).value().equals("echo")) System.out.println("returning echo"+candidates.get(1));
+            // if(candidates.get(0).value().equals("echo")) System.out.println("returning echo"+candidates.get(1));
         };
 
         DefaultParser parser = new DefaultParser();
@@ -86,7 +85,6 @@ public class JlineInputReader implements InputReader {
 
             if (candidates.size() == 1) {
                 String completion = candidates.get(0).value();
-                if(completion.equals("echo")) System.out.print("recieved e");
                 
                 buffer.clear();
                 buffer.write(completion);
