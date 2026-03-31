@@ -88,6 +88,8 @@ public class JlineInputReader implements InputReader {
 
                 buffer.clear();
                 buffer.write(completion+" ");
+                reader.callWidget(LineReader.REDRAW_LINE);
+                reader.callWidget(LineReader.REDISPLAY);
 
                 tabState.count = 0;
                 return true;
