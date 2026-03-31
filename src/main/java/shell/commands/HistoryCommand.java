@@ -23,7 +23,7 @@ public class HistoryCommand implements BuiltinCommand {
             System.out.println("invalid input: History expects a number argument");
         }
 
-        for(int i=Math.max(0, n-limit-1); i<n; i++){
+        for(int i=Math.max(0, n-limit); i<n; i++){
             output += ((i+1)+" "+history.get(i)+"\n");
         }
 
