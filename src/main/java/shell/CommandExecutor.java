@@ -11,14 +11,17 @@ import shell.models.CommandResult;
 public class CommandExecutor {
     private ShellContext shellContext;
     private CommandRegistry commandRegistry;
+    private HistoryManager historyManager;
 
-    public CommandExecutor(CommandRegistry commandRegistry) {
+    public CommandExecutor(CommandRegistry commandRegistry, HistoryManager historyManager) {
         this.commandRegistry = commandRegistry;
-        shellContext = new ShellContext(commandRegistry);
+        this.historyManager = historyManager;
+        shellContext = new ShellContext(commandRegistry, historyManager);
     }
 
     public void executeCommand(String command) {
         List<String> tokens = CommandParser.parse(command);
+        historyManager.addtoHistory(tokens);
         List<String> commandTokens = tokens;
 
         // check redirection

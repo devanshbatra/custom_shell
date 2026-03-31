@@ -6,6 +6,7 @@ import shell.commands.BuiltinCommand;
 import shell.commands.CdCommand;
 import shell.commands.EchoCommand;
 import shell.commands.ExitCommand;
+import shell.commands.HistoryCommand;
 import shell.commands.PwdCommand;
 import shell.commands.TypeCommand;
 
@@ -19,6 +20,7 @@ public class CommandRegistry{
         commandRegister.put("type", new TypeCommand());
         commandRegister.put("pwd", new PwdCommand());
         commandRegister.put("cd", new CdCommand());
+        commandRegister.put("history", new HistoryCommand());
     }
 
     public HashMap<String, BuiltinCommand> getCommandRegister(){
