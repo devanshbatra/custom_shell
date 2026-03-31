@@ -20,7 +20,7 @@ public class HistoryCommand implements BuiltinCommand {
             }
         }
         catch(NumberFormatException e){
-            System.out.println("invalid input: History expects a number argument");
+            System.out.println("Invalid input: History expects a number argument");
         }
 
         for(int i=Math.max(0, n-limit); i<n; i++){
