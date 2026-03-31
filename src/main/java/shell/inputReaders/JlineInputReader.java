@@ -45,6 +45,7 @@ public class JlineInputReader implements InputReader {
             if (candidates.isEmpty()) {
                 System.out.print("\u0007");
             }
+            if(candidates.get(0).value().equals("echo")) System.out.println("returning echo"+candidates.size());
         };
 
         DefaultParser parser = new DefaultParser();
@@ -88,7 +89,8 @@ public class JlineInputReader implements InputReader {
                 if(completion.equals("echo")) System.out.print("recieved e");
                 
                 buffer.clear();
-                buffer.write(completion+" ");
+                buffer.write(completion);
+                buffer.write(" ");
 
                 tabState.count = 0;
                 return true;
