@@ -1,17 +1,24 @@
 package shell.inputReaders;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 
 import org.jline.reader.Completer;
+import org.jline.keymap.KeyMap;
+import org.jline.reader.Binding;
+import org.jline.reader.Buffer;
 import org.jline.reader.Candidate;
 import org.jline.reader.LineReader;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.reader.ParsedLine;
+import org.jline.reader.Reference;
 import org.jline.reader.impl.DefaultParser;
 import org.jline.terminal.Terminal;
 import org.jline.terminal.TerminalBuilder;
+import org.jline.keymap.*;
 
 import shell.CommandRegistry;
 import shell.PathResolver;
@@ -35,7 +42,7 @@ public class JlineInputReader implements InputReader {
                     candidates.add(new Candidate(cmd));
                 }
             }
-            if(candidates.isEmpty()){
+            if (candidates.isEmpty()) {
                 System.out.print("\u0007");
             }
         };
@@ -50,12 +57,83 @@ public class JlineInputReader implements InputReader {
                 .parser(parser)
                 .build();
 
-        reader.unsetOpt(LineReader.Option.AUTO_LIST);
-        reader.unsetOpt(LineReader.Option.AUTO_LIST);
-        reader.setVariable(LineReader.LIST_MAX, 0);
+        // custom widget
+        TabState tabState = new TabState();
+        reader.getWidgets().put("custom-tab-handler", () -> {
+            Buffer buffer = reader.getBuffer();
+
+            String currentInput = buffer.toString();
+
+            // Reset tab count if input changed
+            if (!currentInput.equals(tabState.lastBuffer)) {
+                tabState.count = 0;
+            }
+            tabState.count++;
+            tabState.lastBuffer = currentInput;
+
+            ParsedLine parsedLine = reader.getParser().parse(currentInput, buffer.cursor());
+            List<Candidate> candidates = new ArrayList<>();
+
+            // Call your completer manually
+            completer.complete(reader, parsedLine, candidates);
+            candidates.sort(Comparator.comparing(Candidate::value));
+
+            if (candidates.isEmpty()) {
+                System.out.println("\u0007"); // empty wala beep
+                return true;
+            }
+
+            if (candidates.size() == 1) {
+                String completion = candidates.get(0).value();
+
+                buffer.clear();
+                buffer.write(completion);
+
+                tabState.count = 0;
+                return true;
+            }
+
+            //Case 2: Multiple matches
+            if (tabState.count == 1) {
+                // First TAB → multiple wala beep
+                System.out.print("\u0007");
+            } else {
+                // Second TAB → show options
+                System.out.println();
+
+                for (Candidate c : candidates) {
+                    System.out.print(c.value() + "    ");
+                }
+                System.out.println();
+
+                reader.callWidget(LineReader.REDRAW_LINE);
+                reader.callWidget(LineReader.REDISPLAY);
+
+                tabState.count = 0;
+            }
+
+            return true;
+        });
+
+        KeyMap<Binding> keyMap = reader.getKeyMaps().get(LineReader.MAIN);
+
+        // Remove default complete binding
+        keyMap.unbind("\t");
+
+        // Bind TAB to your widget
+        keyMap.bind(new Reference("custom-tab-handler"), "\t");
     }
 
     public String readLine(String prompt) {
         return reader.readLine(prompt);
+    }
+}
+
+class TabState {
+    int count;
+    String lastBuffer;
+    public TabState(){
+        count = 0;
+        lastBuffer = "";
     }
 }
